@@ -1,0 +1,37 @@
+// Original inline-SVG harbor creatures, drawn from simple shapes so the
+// whole game ships offline with no image files.
+const eye = (x, y, r = 5) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#fff"/><circle cx="${x}" cy="${y}" r="${r * 0.55}" fill="#173042"/>`;
+
+export function creatureArt(kind) {
+  const body = {
+    crab: `<ellipse cx="70" cy="78" rx="42" ry="30" fill="#ff7a59"/><circle cx="18" cy="52" r="17" fill="#ff9573"/><circle cx="122" cy="52" r="17" fill="#ff9573"/><path d="M10 40 L26 52 L10 64 Z" fill="#fff3e2"/><path d="M130 40 L114 52 L130 64 Z" fill="#fff3e2"/><path d="M34 104 l-14 12 M52 108 l-8 14 M88 108 l8 14 M106 104 l14 12" stroke="#e85d3f" stroke-width="7" stroke-linecap="round"/><circle cx="48" cy="60" r="7" fill="#ffd9c9"/><circle cx="92" cy="60" r="7" fill="#ffd9c9"/>${eye(56, 66)}${eye(84, 66)}<path d="M58 90 q12 8 24 0" stroke="#173042" stroke-width="4" fill="none" stroke-linecap="round"/>`,
+    gull: `<ellipse cx="70" cy="80" rx="38" ry="28" fill="#ffffff"/><path d="M36 70 Q6 44 16 24 Q44 40 52 62 Z" fill="#cfe8ef"/><path d="M104 70 Q134 44 124 24 Q96 40 88 62 Z" fill="#cfe8ef"/><circle cx="70" cy="48" r="21" fill="#ffffff"/><path d="M86 50 L116 56 L86 64 Z" fill="#ffb703"/><rect x="52" y="24" width="36" height="9" rx="4" fill="#173042"/>${eye(76, 46, 4)}<path d="M58 108 v12 M82 108 v12" stroke="#ffb703" stroke-width="5" stroke-linecap="round"/>`,
+    eel: `<path d="M18 104 Q40 40 74 66 Q104 88 122 34" stroke="#2a9d8f" stroke-width="24" fill="none" stroke-linecap="round"/><path d="M18 104 Q40 40 74 66 Q104 88 122 34" stroke="#57c4ad" stroke-width="10" fill="none" stroke-linecap="round"/><circle cx="122" cy="30" r="15" fill="#ffe66d"/><circle cx="122" cy="30" r="24" fill="#ffe66d" opacity="0.25"/>${eye(112, 44, 4)}<path d="M30 88 q8 6 16 0" stroke="#173042" stroke-width="3" fill="none"/>`,
+    jelly: `<path d="M28 72 Q28 26 70 26 Q112 26 112 72 Q96 60 84 72 Q70 60 56 72 Q42 60 28 72Z" fill="#ff9ecb"/><path d="M42 74 q-6 26 4 40 M62 76 q-4 24 4 38 M82 76 q4 24-4 38 M100 74 q6 26-4 40" stroke="#ff7ab8" stroke-width="7" fill="none" stroke-linecap="round"/>${eye(56, 52)}${eye(84, 52)}<circle cx="44" cy="62" r="6" fill="#ffc2dd"/><circle cx="96" cy="62" r="6" fill="#ffc2dd"/>`,
+    urchin: `<circle cx="70" cy="74" r="34" fill="#3a2e5c"/>${Array.from({ length: 12 }, (_, i) => { const a = (i / 12) * Math.PI * 2; return `<path d="M${70 + Math.cos(a) * 30} ${74 + Math.sin(a) * 30} L${70 + Math.cos(a) * 56} ${74 + Math.sin(a) * 56}" stroke="#241b3d" stroke-width="7" stroke-linecap="round"/>`; }).join('')}${eye(58, 70)}${eye(82, 70)}<path d="M60 90 h20" stroke="#fff" stroke-width="4" stroke-linecap="round"/>`,
+    mussel: `<path d="M70 16 Q116 44 104 100 Q70 122 36 100 Q24 44 70 16Z" fill="#4361ee"/><path d="M70 16 Q92 50 84 104 M70 16 Q48 50 56 104" stroke="#2f45b8" stroke-width="6" fill="none"/><circle cx="24" cy="66" r="15" fill="#7aa2ff"/><circle cx="116" cy="66" r="15" fill="#7aa2ff"/>${eye(58, 62)}${eye(82, 62)}<path d="M56 84 q14-8 28 0" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/>`,
+    octo: `<path d="M32 78 Q32 30 70 30 Q108 30 108 78 Q108 94 94 90 Q88 108 76 96 Q70 112 58 96 Q46 108 42 90 Q32 94 32 78Z" fill="#9b5de5"/><circle cx="50" cy="46" r="6" fill="#c39bff"/><circle cx="90" cy="42" r="5" fill="#c39bff"/>${eye(56, 66)}${eye(84, 66)}<ellipse cx="70" cy="84" rx="8" ry="6" fill="#5e2b97"/><circle cx="118" cy="96" r="10" fill="#ffd166"/><text x="118" y="101" font-size="13" text-anchor="middle" fill="#8a5a00" font-weight="bold">G</text>`,
+    puffer: `<circle cx="70" cy="74" r="44" fill="#f4d35e"/>${Array.from({ length: 10 }, (_, i) => { const a = (i / 10) * Math.PI * 2 + 0.3; return `<path d="M${70 + Math.cos(a) * 42} ${74 + Math.sin(a) * 42} L${70 + Math.cos(a) * 56} ${74 + Math.sin(a) * 56}" stroke="#d9a92b" stroke-width="6" stroke-linecap="round"/>`; }).join('')}<ellipse cx="70" cy="92" rx="24" ry="16" fill="#fff3c9"/>${eye(54, 62)}${eye(86, 62)}<circle cx="70" cy="80" r="7" fill="#e07a5f"/>`,
+    seahorse: `<path d="M84 18 Q56 30 60 58 Q62 84 44 92 Q28 100 36 114 Q44 126 62 116" stroke="#ff9f1c" stroke-width="22" fill="none" stroke-linecap="round"/><path d="M84 18 L118 28 L86 40Z" fill="#ffbf69"/><path d="M62 44 Q36 40 34 20 Q56 24 66 36Z" fill="#2ec4b6"/>${eye(78, 30, 4)}<circle cx="58" cy="66" r="5" fill="#ffe0b2"/><circle cx="52" cy="88" r="5" fill="#ffe0b2"/>`,
+    star: `<path d="M70 14 L84 52 L124 54 L92 78 L104 118 L70 94 L36 118 L48 78 L16 54 L56 52Z" fill="#ff8fa3" stroke="#e85d75" stroke-width="4" stroke-linejoin="round"/><circle cx="70" cy="66" r="16" fill="#ffd6dd"/>${eye(63, 63, 4)}${eye(77, 63, 4)}<path d="M62 76 q8 6 16 0" stroke="#173042" stroke-width="3" fill="none" stroke-linecap="round"/>`,
+    ray: `<path d="M70 34 Q128 44 134 84 Q104 72 84 92 L76 122 L64 92 Q36 72 6 84 Q12 44 70 34Z" fill="#5e60ce"/><ellipse cx="70" cy="66" rx="26" ry="20" fill="#8b8de8"/>${eye(58, 60, 4)}${eye(82, 60, 4)}<path d="M58 78 q12 7 24 0" stroke="#173042" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="70" cy="40" r="7" fill="#ffd166"/>`,
+    bell: `<path d="M44 92 Q40 44 70 30 Q100 44 96 92 L104 104 L36 104Z" fill="#b0893c"/><path d="M44 92 Q40 44 70 30 Q100 44 96 92" fill="#d9b45b"/><rect x="62" y="12" width="16" height="20" rx="5" fill="#8a6a2a"/><circle cx="70" cy="112" r="10" fill="#8a6a2a"/>${eye(58, 66)}${eye(82, 66)}<path d="M54 86 q16-10 32 0" stroke="#173042" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M30 60 q-8 20 0 38 M110 60 q8 20 0 38" stroke="#2a9d8f" stroke-width="6" fill="none" stroke-linecap="round"/>`,
+    admiral: `<path d="M36 118 Q40 70 70 66 Q100 70 104 118Z" fill="#173042"/><path d="M58 74 L70 96 L82 74 L76 118 L64 118Z" fill="#fff8ea"/><circle cx="70" cy="48" r="24" fill="#f2c9a0"/><path d="M40 40 Q70 8 100 40 L108 30 Q70 -2 32 30Z" fill="#173042"/><rect x="34" y="36" width="72" height="8" rx="4" fill="#ffd166"/><path d="M48 62 Q70 92 92 62 Q88 86 70 88 Q52 86 48 62Z" fill="#e8f4f8"/>${eye(60, 48, 4)}${eye(80, 48, 4)}<circle cx="44" cy="84" r="7" fill="#ffd166"/><circle cx="96" cy="84" r="7" fill="#ffd166"/><path d="M104 84 Q128 70 126 44" stroke="#f2c9a0" stroke-width="11" fill="none" stroke-linecap="round"/><path d="M126 44 l4-20 M126 44 l16-12" stroke="#c0c8d0" stroke-width="6" stroke-linecap="round"/>`,
+    keeper: `<path d="M40 120 Q44 76 70 72 Q96 76 100 120Z" fill="#ff6b4a"/><path d="M56 78 L70 100 L84 78 L80 120 L60 120Z" fill="#fff8ea"/><circle cx="70" cy="52" r="23" fill="#f2c9a0"/><path d="M44 44 Q70 18 96 44 L96 52 L44 52Z" fill="#ffd166"/><rect x="40" y="48" width="60" height="8" rx="4" fill="#e85d3f"/>${eye(61, 54, 4)}${eye(79, 54, 4)}<path d="M60 68 q10 7 20 0" stroke="#173042" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M98 88 Q122 78 120 52" stroke="#f2c9a0" stroke-width="11" fill="none" stroke-linecap="round"/><circle cx="120" cy="44" r="13" fill="#ffe66d"/><rect x="112" y="24" width="16" height="8" rx="3" fill="#173042"/>`,
+  };
+  return `<svg viewBox="0 0 140 132" class="creature" aria-hidden="true">${body[kind] || body.crab}</svg>`;
+}
+
+/** Small icon per card type/rarity for the card face. */
+export function cardIcon(card) {
+  if (card.type === 'power') return '🔆';
+  if (card.dmg && card.hits > 1) return '🌀';
+  if (card.dmg && card.target === 'all') return '🌊';
+  if (card.dmg) return '🪝';
+  if (card.block) return '🛡️';
+  if (card.heal) return '🍲';
+  if (card.gold) return '🪙';
+  if (card.draw) return '🗺️';
+  if (card.energy) return '⚡';
+  return '⚓';
+}
