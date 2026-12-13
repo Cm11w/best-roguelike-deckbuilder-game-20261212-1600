@@ -96,7 +96,10 @@ export function intentView(run, enemy) {
   const c = run.combat;
   const intent = enemy.pattern[enemy.intentIndex % enemy.pattern.length];
   const tideMod = isHighTide(c.tide) ? HIGH_TIDE_DAMAGE : isLowTide(c.tide) ? LOW_TIDE_ENEMY : 0;
-  const atk = (base) => Math.max(1, Math.floor((base + enemy.might + tideMod) * (enemy.weak > 0 ? 0.75 : 1)));
+  const raw = (base) => Math.max(1, Math.floor((base + enemy.might + tideMod) * (enemy.weak > 0 ? 0.75 : 1)));
+  // Exposed on the player multiplies incoming damage in damagePlayer,
+  // so the printed intent must already include it (preview = reality).
+  const atk = (base) => (c.vuln > 0 ? Math.floor(raw(base) * 1.5) : raw(base));
   switch (intent.k) {
     case 'attack': return { icon: '⚔️', label: `Attack ${atk(intent.amt)}`, danger: atk(intent.amt) };
     case 'multi': return { icon: '⚔️', label: `Attack ${atk(intent.amt)}×${intent.hits}`, danger: atk(intent.amt) * intent.hits };
@@ -228,6 +231,9 @@ export function endTurn(run) {
   if (!c || c.over) return;
   c.discard.push(...c.hand);
   c.hand = [];
+  // Player Soggy ticks down after the player turn it weakened, so a
+  // 1-stack debuff from an enemy still affects the next player turn.
+  if (c.weak > 0) c.weak -= 1;
   // Enemies act on the intent you saw, at the tide you left them.
   for (const enemy of c.enemies) {
     if (enemy.hp <= 0) continue;
@@ -248,7 +254,6 @@ export function endTurn(run) {
     if (enemy.vuln > 0) enemy.vuln -= 1;
     if (run.hp <= 0) break;
   }
-  if (c.weak > 0) c.weak -= 1;
   if (c.vuln > 0) c.vuln -= 1;
   checkCombatEnd(run);
   if (!c.over) startPlayerTurn(run);

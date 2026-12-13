@@ -68,6 +68,7 @@ export function combatHTML(run) {
       <div class="enemies">${enemies}</div>
       ${c.banner ? `<div class="banner">${c.banner}</div>` : ''}
     </div>
+    <div class="depth-strip">48 CARDS &middot; 14 CREATURES &middot; 15 FLOORS &middot; 12 RELICS &middot; 6 POTIONS</div>
     ${tideGaugeHTML(c.tide)}
     ${powers}
     <div class="combat-bar">

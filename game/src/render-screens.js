@@ -23,7 +23,7 @@ export function topBarHTML(run) {
     <span class="stat gold">🪙 ${run.gold} Gold</span>
     <span class="stat">⚓ Floor ${Math.max(1, run.floor)}/15</span>
     <span class="stat">🂠 Deck ${run.deck.length}</span>
-    <span class="relics">${relics}</span>
+    <span class="relics"><span class="relic-label">Relics ${run.relics.length}/12</span>${relics}</span>
     <span class="potions">${potions}</span>
     <button type="button" class="mute" data-action="mute">${isMuted() ? '🔇 Sound off' : '🔊 Sound on'}</button>
   </header>`;
@@ -39,7 +39,7 @@ export function titleHTML(run) {
       <p>🌊 <b>High tide (+2…):</b> attacks deal +2 — yours <i>and</i> theirs. &nbsp; 🏖️ <b>Low tide (−2…):</b> Block +3, enemy attacks −2.</p>
       <p>✨ <b>Tidebound</b> cards gain a bonus at either extreme. Watch the intent numbers change as you play.</p>
       <p>🗺️ Climb 15 harbor floors: battles, elites, events, rests and shops — then face <b>Admiral Undertow</b>.</p>
-      <p class="counts">48 cards · 14 creatures · 12 relics · 6 potions · 6 events · seeded runs</p>
+      <p class="counts">48 cards · 14 creatures · 15 floors · 12 relics · 6 potions · 6 events · seeded runs</p>
     </div>
     <button type="button" class="big-button" data-action="start">⚓ START RUN (seed ${run.seed})</button>
     <p class="keys">Mouse or keys 1–5 + Enter · Esc cancels · potions are clickable in combat</p>

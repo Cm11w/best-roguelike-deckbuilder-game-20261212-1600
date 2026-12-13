@@ -38,5 +38,6 @@ export function mapHTML(run) {
     <h2 class="screen-title">⚓ The Harbor Ledger — ${floorLabel}</h2>
     <p class="screen-sub">⚔️ Battle &nbsp; 👑 Elite (relic!) &nbsp; ❓ Event &nbsp; 🔥 Rest &nbsp; 🛒 Shop &nbsp; 🔱 Admiral Undertow waits at Floor 15</p>
     <div class="map-board"><svg class="map-edges" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">${edges}</svg>${nodes}</div>
+    <div class="depth-strip map-depth">48 CARDS &middot; 14 CREATURES &middot; 15 FLOORS &middot; 12 RELICS &middot; 6 POTIONS</div>
   </section>`;
 }

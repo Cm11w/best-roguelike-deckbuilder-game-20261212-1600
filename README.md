@@ -34,6 +34,11 @@ you play your cards moves the tide, and the tide changes every number.**
 - **12 relics, 6 potions, 6 events**, status effects (Exposed, Soggy,
   Saltrot, Might), seeded runs, hover-lift cards, floating damage numbers,
   hit-shake, turn banners, and generated WebAudio sounds with a mute toggle.
+- The combat and map screens carry a permanent depth strip
+  (**48 cards, 14 creatures, 15 floors, 12 relics, 6 potions**) and the top
+  bar labels your relic count (for example `Relics 3/12`), so the size of
+  the run is readable at a glance. Fighters render large, with numeric
+  intent pills and HP bars that never clip.
 - Fully offline static files: original inline-SVG art and CSS, no network
   requests, no libraries.
 
